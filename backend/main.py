@@ -6,12 +6,12 @@ from collections import defaultdict, deque
 
 app = FastAPI()
 
-# ✅ ADD THIS BLOCK
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
     allow_credentials=True,
-    allow_methods=["*"],   # allows OPTIONS, POST, GET
+    allow_methods=["*"],   
     allow_headers=["*"],
 )
 
@@ -47,7 +47,7 @@ def is_dag(nodes, edges):
 
     return visited == len(nodes)
 
-@app.post("/pipelines/parse")   # ⚠️ MUST BE POST
+@app.post("/pipelines/parse")   
 def parse_pipeline(pipeline: Pipeline):
     return {
         "num_nodes": len(pipeline.nodes),

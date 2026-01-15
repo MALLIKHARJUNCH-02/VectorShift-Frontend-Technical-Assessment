@@ -5,18 +5,17 @@ export const TextNode = ({ id, data }) => {
   const [text, setText] = useState(data?.text || "");
   const textareaRef = useRef(null);
 
-  // 🔹 Extract {{variables}} from text
+
   const variables = useMemo(() => {
     const matches = text.match(/{{\s*([a-zA-Z_$][\w$]*)\s*}}/g) || [];
     return [...new Set(matches.map(v => v.replace(/[{}]/g, "").trim()))];
   }, [text]);
 
-  // 🔹 Auto-resize textarea height based on content
   useEffect(() => {
     const textarea = textareaRef.current;
     if (textarea) {
-      textarea.style.height = "auto"; // reset height
-      textarea.style.height = textarea.scrollHeight + "px"; // set new height
+      textarea.style.height = "auto";
+      textarea.style.height = textarea.scrollHeight + "px";
     }
   }, [text]);
 
